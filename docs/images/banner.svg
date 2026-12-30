@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="55%" stop-color="#0C1219"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 160) rotate(12) scale(460 220)">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 90) rotate(-15) scale(340 180)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#27272A" stroke-opacity="0.35" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#grid)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#glow)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1278" height="318" rx="17" stroke="#27272A" stroke-width="1.5"/>
+
+  <!-- Emblem -->
+  <g transform="translate(64, 74)">
+    <rect x="0" y="0" width="72" height="72" rx="16" fill="#060B10" stroke="#0284C7" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="29" y="15" width="14" height="42" rx="4" fill="#38BDF8"/>
+    <rect x="15" y="29" width="42" height="14" rx="4" fill="#0284C7"/>
+    <circle cx="56" cy="16" r="5" fill="#10B981"/>
+  </g>
+
+  <text x="152" y="106" fill="#FAFAFA" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1">MedCore PRMS</text>
+  <text x="154" y="138" fill="#A1A1AA" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">Secure PHP &amp; MySQL Patient Record &amp; Hospital Operations Dashboard</text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(64, 184)">
+    <rect x="0" y="0" width="176" height="36" rx="8" fill="#111113" stroke="#27272A"/>
+    <circle cx="18" cy="18" r="4" fill="#38BDF8"/>
+    <text x="32" y="23" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">Prepared SQL</text>
+
+    <rect x="188" y="0" width="184" height="36" rx="8" fill="#111113" stroke="#27272A"/>
+    <circle cx="206" cy="18" r="4" fill="#10B981"/>
+    <text x="220" y="23" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">CSRF + bcrypt</text>
+
+    <rect x="384" y="0" width="184" height="36" rx="8" fill="#111113" stroke="#27272A"/>
+    <circle cx="402" cy="18" r="4" fill="#F59E0B"/>
+    <text x="416" y="23" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">Live JSON Sync</text>
+
+    <rect x="580" y="0" width="178" height="36" rx="8" fill="#111113" stroke="#27272A"/>
+    <circle cx="598" cy="18" r="4" fill="#A855F7"/>
+    <text x="612" y="23" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">Zero Frameworks</text>
+  </g>
+
+  <text x="64" y="256" fill="#71717A" font-family="JetBrains Mono, Consolas, monospace" font-size="12">PHP 8.1+  •  MYSQL 8 / MARIADB  •  FULL PATIENT &amp; DOCTOR CRUD  •  RESPONSIVE UI  •  GITHUB ACTIONS CI</text>
+  <text x="64" y="280" fill="#A1A1AA" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500">Created by Pasindu Dissanayaka (@dmcpofficial)</text>
+
+  <!-- Right Mini Dashboard Preview -->
+  <g transform="translate(925, 60)">
+    <rect x="0" y="0" width="290" height="200" rx="14" fill="#111113" stroke="#27272A" stroke-width="1.5"/>
+    <text x="18" y="30" fill="#FAFAFA" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">Live Hospital Overview</text>
+    <rect x="206" y="14" width="68" height="22" rx="11" fill="#064E3B"/>
+    <text x="240" y="29" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="600">● SYNCED</text>
+
+    <!-- 2x2 Stat Tiles -->
+    <rect x="18" y="46" width="122" height="54" rx="8" fill="#18181B" stroke="#0284C7" stroke-opacity="0.5"/>
+    <text x="28" y="64" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9">TOTAL PATIENTS</text>
+    <text x="28" y="88" fill="#38BDF8" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">128</text>
+
+    <rect x="150" y="46" width="122" height="54" rx="8" fill="#18181B" stroke="#E11D48" stroke-opacity="0.5"/>
+    <text x="160" y="64" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9">ADMITTED</text>
+    <text x="160" y="88" fill="#FB7185" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">42</text>
+
+    <rect x="18" y="110" width="122" height="54" rx="8" fill="#18181B" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="28" y="128" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9">ACTIVE DOCTORS</text>
+    <text x="28" y="152" fill="#34D399" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">14</text>
+
+    <rect x="150" y="110" width="122" height="54" rx="8" fill="#18181B" stroke="#F59E0B" stroke-opacity="0.5"/>
+    <text x="160" y="128" fill="#94A3B8" font-family="JetBrains Mono, Consolas, monospace" font-size="9">DISCHARGED</text>
+    <text x="160" y="152" fill="#FBBF24" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="800">86</text>
+
+    <text x="18" y="185" fill="#71717A" font-family="JetBrains Mono, Consolas, monospace" font-size="10">CSRF Protected • Prepared MySQLi</text>
+  </g>
+</svg>

@@ -1,49 +1,56 @@
 <div align="center">
 
-# MedCore — Patient Record Management System
+<img src="docs/images/banner.svg" alt="MedCore Patient Record Management System Banner" width="100%" />
 
-### Secure, Lightweight PHP & MySQL Hospital Operations Dashboard
+<br/><br/>
 
-[![PHP CI](https://img.shields.io/github/actions/workflow/status/dmcpofficial/patient-record-system/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=PHP%20CI)](https://github.com/dmcpofficial/patient-record-system/actions/workflows/ci.yml)
-[![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
-[![MySQL 8+](https://img.shields.io/badge/MySQL-8.0%2B%20%2F%20MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
+[![CI](https://github.com/dmcpofficial/patient-record-system/actions/workflows/ci.yml/badge.svg)](https://github.com/dmcpofficial/patient-record-system/actions/workflows/ci.yml)
+![Release](https://img.shields.io/badge/Release-v1.0.0-0284C7?style=flat-square)
+[![Author](https://img.shields.io/badge/Created_by-Pasindu_Dissanayaka_(@dmcpofficial)-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/dmcpofficial)
+![License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)
+![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0+_%2F_MariaDB-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Security](https://img.shields.io/badge/Security-Prepared_SQL_%2B_CSRF_%2B_bcrypt-059669?style=flat-square)
 
-<p align="center">
-  <strong>Manage patient admissions, doctor caseloads, and real-time hospital stats — zero frameworks, hardened end-to-end.</strong>
+<p>
+  <strong>Lightweight, hardened PHP &amp; MySQL hospital operations dashboard</strong> for managing patient admissions, doctor caseloads, searchable clinical records, and real-time operational stats — built with zero external frameworks and full end-to-end security controls.
 </p>
 
-[Features](#-features) •
-[Architecture](#-architecture) •
-[Quick Start](#-quick-start) •
-[Security Highlights](#-security-highlights) •
-[Project Structure](#-project-structure)
+<p>
+  <a href="#system-architecture">Architecture</a> &bull;
+  <a href="#key-features">Features</a> &bull;
+  <a href="#security-hardening">Security</a> &bull;
+  <a href="#quick-start-installation">Quick Start</a> &bull;
+  <a href="CHANGELOG.md">Changelog</a> &bull;
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
 </div>
 
 ---
 
-## ✨ Features
+## Table of Contents
 
-| Module | Highlights |
-| :--- | :--- |
-| 📊 **Live Hospital Dashboard** | Real-time counters (Total Patients, Admitted, Discharged, Total & Active Doctors) auto-synced via JSON polling, plus a recent registrations overview. |
-| 🩺 **Patients Directory & CRUD** | Search by PID, name, city, phone, or assigned doctor; filter by admission status; create, update, and confirmation-guarded deletion with duplicate PID checks. |
-| 👨‍⚕️ **Doctor Management** | Add specialists, monitor live assigned patient counts (`LEFT JOIN`), one-click Active/Inactive toggle, and safe deletion preserving patient records (`ON DELETE SET NULL`). |
-| 🔐 **Staff Authentication** | `password_hash()` / `password_verify()` login with automatic hash migration on first login, session fixation defense, and CSRF-protected POST logout. |
-| 📱 **Modern Responsive UI** | Clean clinical design system with CSS custom properties, mobile navigation drawer, dismissible flash alerts, and zero external CSS/JS libraries. |
+1. [System Architecture](#system-architecture)
+2. [Key Features](#key-features)
+3. [Security Hardening](#security-hardening)
+4. [Quick Start Installation](#quick-start-installation)
+5. [Configuration (`.env`)](#configuration-env)
+6. [Project Structure](#project-structure)
+7. [Troubleshooting & Best Practices](#troubleshooting--best-practices)
+8. [About Me & Credits](#about-me--credits)
 
 ---
 
-## 🏗️ Architecture
+## System Architecture
 
 ```mermaid
 flowchart LR
     Browser["Responsive Web UI<br/>(HTML5 + CSS3 + Vanilla JS)"]
-    Pages["Protected Pages<br/>(pages/*.php)"]
-    Actions["CSRF-Guarded Actions<br/>(actions/*.php)"]
+    Pages["Auth-Guarded Pages<br/>(pages/*.php)"]
+    Actions["CSRF-Protected Actions<br/>(actions/*.php)"]
     Auth["Security Layer<br/>(includes/auth.php)"]
-    DB[("MySQL / MariaDB<br/>hospital_db")]
+    DB[("MySQL 8 / MariaDB<br/>hospital_db (utf8mb4)")]
 
     Browser <--> Pages
     Browser -- "POST + CSRF / Live JSON" --> Actions
@@ -55,108 +62,117 @@ flowchart LR
 
 ---
 
-## 🛡️ Security Highlights
+## Key Features
 
-- **Prepared Statements Everywhere:** Zero string-interpolated SQL across all patient, doctor, search, and authentication queries.
-- **CSRF Protection:** Synchronizer tokens (`hash_equals`) enforced on every state-changing `POST` action (including sign-out and deletions).
-- **XSS Prevention:** Strict `htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')` escaping on all rendered values.
-- **Session Hardening:** `session_regenerate_id(true)` on sign-in, `HttpOnly`, `SameSite=Lax`, and `session.use_strict_mode=1`.
-- **Apache Hardening:** Root `.htaccess` disables directory listing and blocks direct web requests to `.env`, `config.php`, `database.sql`, `includes/`, and `scripts/`.
+| Module | Capabilities |
+| :--- | :--- |
+| **Live Hospital Dashboard (`/pages/dashboard.php`)** | Real-time KPIs (Total Patients, Currently Admitted, Discharged, Total Doctors, Active Doctors) auto-synced via `actions/get_stats.php`, plus a Recent Patients table. |
+| **Patients Directory & CRUD (`/pages/patients.php`)** | Search across PID, full name, city, phone, and assigned doctor; filter by status (`Admitted` / `Discharged`); duplicate PID detection; confirmation-guarded `POST` deletion. |
+| **Doctor Management (`/pages/doctors.php`)** | Add specialists with specialization & status, monitor live patient caseloads via `LEFT JOIN`, one-click Active/Inactive toggle, and safe deletion (`ON DELETE SET NULL`). |
+| **Staff Authentication (`/actions/login.php`)** | `password_verify()` login with automatic bcrypt upgrade for legacy seed rows, `session_regenerate_id(true)`, and CSRF-protected `POST` sign-out. |
+| **Responsive Clinical UI (`/assets/css/style.css`)** | Unified CSS design system with mobile sidebar drawer, dismissible flash notifications, and zero external library dependencies. |
 
 ---
 
-## 🚀 Quick Start
+## Security Hardening
 
-### Prerequisites
+| Layer | Control Implemented |
+| :--- | :--- |
+| **SQL Injection** | 100% parameterized MySQLi prepared statements across all queries and mutations. |
+| **CSRF Protection** | Cryptographic per-session tokens (`random_bytes(32)` + `hash_equals`) verified on every `POST` form (including logout and deletes). |
+| **XSS Prevention** | Centralized `e()` helper (`htmlspecialchars(..., ENT_QUOTES \| ENT_SUBSTITUTE, 'UTF-8')`) on every output. |
+| **Session Security** | `HttpOnly`, `SameSite=Lax`, `Secure` on HTTPS, `session.use_strict_mode=1`, and ID regeneration on login. |
+| **Server Hardening** | Root `.htaccess` disables directory listings and blocks direct HTTP access to `.env`, `config.php`, `database.sql`, `includes/`, and `scripts/`. |
 
-- **PHP 8.1+** with the `mysqli` extension enabled
-- **MySQL 8.0+** or **MariaDB 10.4+** (XAMPP, Laragon, WAMP, or Docker)
+---
+
+## Quick Start Installation
 
 ### 1. Clone & Import Database
-
 ```bash
 git clone https://github.com/dmcpofficial/patient-record-system.git
 cd patient-record-system
 mysql -u root -p < database.sql
 ```
-
-*(Or import `database.sql` in **phpMyAdmin** — includes schema, indexes, default admin account, and sample doctors/patients.)*
+*(Or import `database.sql` in **phpMyAdmin** — creates `hospital_db`, tables, indexes, default admin user, and sample data.)*
 
 ### 2. Configure Database (Optional)
-
-`config.php` defaults to `localhost:3306`, user `root`, empty password, and database `hospital_db`. To customize:
-
 ```bash
 cp .env.example .env
-# Edit .env with your DB_HOST, DB_PORT, DB_USER, DB_PASS, DB_NAME
+# Edit .env if your MySQL host, port, user, or password differs from localhost/root/""
 ```
 
 ### 3. Run Locally
-
 ```bash
 php -S localhost:8000
 ```
+Open **`http://localhost:8000`** (or place inside XAMPP `htdocs/` / Laragon `www/`).
 
-Open **http://localhost:8000** (or place the folder in `htdocs/` / `www/` for XAMPP/Laragon).
-
-### Default Local Sign-In
-
+### Default Local Credentials
 | Field | Value |
 | :--- | :--- |
 | **Username** | `admin` |
-| **Password** | `password123` |
+| **Password** | `password123` *(auto-upgraded to bcrypt on first sign-in)* |
 
-> **Production Note:** On first sign-in, the default password is automatically upgraded to a bcrypt hash. Change it anytime via the CLI utility:
-> ```bash
-> php scripts/create_admin.php admin "YourStrongPasswordHere!"
-> ```
-
----
-
-## 📁 Project Structure
-
-<details>
-<summary><strong>Expand full directory layout</strong></summary>
-
-```text
-patient-system/
-├── index.php                  # Login portal
-├── config.php                 # Environment-aware MySQLi connection
-├── database.sql               # Idempotent utf8mb4 schema + sample seed data
-├── .env.example               # Local DB configuration template
-├── .htaccess                  # Apache hardening rules
-├── actions/
-│   ├── login.php              # Authenticated sign-in & automatic hash upgrade
-│   ├── logout.php             # CSRF-protected POST sign-out
-│   ├── create_patient.php     # Prepared-statement patient creation
-│   ├── update_patient.php     # Prepared-statement patient update
-│   ├── delete_patient.php     # CSRF-protected POST patient deletion
-│   ├── manage_doctor.php      # Create, toggle status, or delete doctors
-│   └── get_stats.php          # Auth-protected JSON endpoint for live dashboard
-├── includes/
-│   ├── auth.php               # Session, auth guards, CSRF, flash & escaping helpers
-│   ├── header.php             # Top navigation bar & sign-out form
-│   ├── sidebar.php            # Responsive navigation sidebar
-│   ├── flash.php              # Dismissible notification banner
-│   └── footer.php             # Footer & JS loader
-├── pages/
-│   ├── dashboard.php          # Live metrics & recent patients
-│   ├── patients.php           # Searchable, filterable patient directory
-│   ├── add_patient.php        # New patient registration form
-│   ├── edit_patient.php       # Patient record editor
-│   └── doctors.php            # Doctor directory & management
-├── assets/
-│   ├── css/style.css          # Unified responsive clinical stylesheet
-│   └── js/main.js             # Live stats polling, mobile drawer & confirmations
-├── scripts/
-│   └── create_admin.php       # CLI helper to create/reset hashed staff accounts
-└── .github/workflows/ci.yml   # Automated PHP 8.1–8.3 syntax lint workflow
+Create or reset staff passwords anytime via the CLI utility:
+```bash
+php scripts/create_admin.php admin "YourStrongPasswordHere!"
 ```
 
-</details>
+---
+
+## Configuration (`.env`)
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `DB_HOST` | `localhost` | MySQL / MariaDB server hostname |
+| `DB_PORT` | `3306` | Database TCP port |
+| `DB_USER` | `root` | Database username |
+| `DB_PASS` | *(empty)* | Database password |
+| `DB_NAME` | `hospital_db` | Target schema name |
 
 ---
 
-## 📄 License
+## Project Structure
 
-Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.
+```text
+patient-record-system/
+├── index.php                  # Staff sign-in portal
+├── config.php                 # Environment-aware MySQLi connection (utf8mb4)
+├── database.sql               # Idempotent schema + indexes + sample seed data
+├── .env.example               # Local DB configuration template
+├── .htaccess                  # Apache directory & sensitive-file hardening
+├── actions/                   # Auth, Patient CRUD, Doctor CRUD & live JSON stats
+├── includes/                  # Shared auth/CSRF helpers, header, sidebar, flash, footer
+├── pages/                     # Dashboard, Patients directory, Add/Edit Patient, Doctors
+├── assets/                    # Unified responsive stylesheet & live polling JS
+├── scripts/create_admin.php   # CLI password-hashed user manager
+└── .github/workflows/ci.yml   # Automated PHP 8.1–8.3 syntax lint CI
+```
+
+---
+
+## Troubleshooting & Best Practices
+
+- **Database Connection Error:** Confirm MySQL/MariaDB is running and `database.sql` has been imported; verify credentials in `.env`.
+- **Production Deployment:** Change the default `admin` password via `scripts/create_admin.php`, serve over HTTPS, and never commit `.env`.
+
+---
+
+## About Me & Credits
+
+> **Pasindu Dissanayaka** ([`@dmcpofficial`](https://github.com/dmcpofficial)) — Creator & Developer of **MedCore PRMS**.
+
+| Role | Creator | Profile |
+| :--- | :--- | :--- |
+| **Creator & Developer** | **Pasindu Dissanayaka** | [![GitHub](https://img.shields.io/badge/GitHub-@dmcpofficial-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/dmcpofficial) |
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) &copy; 2026 **Pasindu Dissanayaka (`@dmcpofficial`)**. See [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<div align="center">
+Designed &amp; built with care by <a href="https://github.com/dmcpofficial"><strong>Pasindu Dissanayaka (@dmcpofficial)</strong></a> &bull; Secure, lightweight clinical record management.
+</div>
