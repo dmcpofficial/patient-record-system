@@ -1,0 +1,23 @@
+# Local environment overrides
+.env
+config.local.php
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+
+# IDE / Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini

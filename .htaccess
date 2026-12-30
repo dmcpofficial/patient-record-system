@@ -1,0 +1,13 @@
+# Disable directory listing
+Options -Indexes
+
+# Block direct web access to sensitive files
+<FilesMatch "^(\.env|\.env\.example|\.gitignore|database\.sql|config\.php)$">
+    Require all denied
+</FilesMatch>
+
+# Block direct web access to internal directories
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(includes|scripts|\.git|\.github)(/|$) - [F,L]
+</IfModule>
